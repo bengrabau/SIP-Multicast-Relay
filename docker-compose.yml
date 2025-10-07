@@ -1,0 +1,28 @@
+services:
+  multicast-proxy:
+    network_mode: host
+    image: sip-multicast
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - SIP_EXTENSION=123
+      - SIP_USER=abcdefg
+      - SIP_PASS=hijklmnop
+      - SIP_PORT=5070
+      - SIP_DOMAIN=my-server.3cx.com.au
+      - SIP_PROXY=sip:192.168.64.122 # Use your docker host IP address
+      - MULTICAST_ADDR=239.10.10.10
+      - MULTICAST_PORT=5004
+
+  sbc:
+    image: apyos/docker-3cx-sbc
+    network_mode: host
+    restart: unless-stopped
+    hostname: sbc.3cx.local
+    environment:
+      - PBX_URL=https://my-server.3cx.com.au
+      - PBX_KEY=qrstuvqxyz
+
+networks:
+  host:
+    external: true
